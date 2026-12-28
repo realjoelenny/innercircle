@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>innercircle</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="beyond time and space">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#a6a6a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid #fff;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.page{min-height:100%;display:grid;grid-template-rows:1fr auto;justify-items:center;padding:24px 16px 32px}
+main{align-self:center;width:100%;display:grid;justify-items:center;text-align:center}
+.mark{position:relative;width:min(78%,400px,80vh);aspect-ratio:2/1;container-type:inline-size;display:grid;place-items:center}
+.mark canvas{position:absolute;inset:0;width:100%;height:100%}
+@font-face{font-family:"innercircle mark";font-weight:700;src:url(data:font/woff2;base64,d09GMk9UVE8AAAWoAAsAAAAACRgAAAVfAAIBBgAAAAAAAAAAAAAAAAAAAAAAAAAADYcUGyAcMAZgAFwBNgIkAxwEBgWGGgcgG1UIEVWkSxF8lWBOkbqcelMbFkcRSxfZMH48HxZZWbSN4ybDwe/sHDxPev+dO5k8TPKNpdXttqrgClIH1pCq7cTJ81/+vX/3QSfU3tmYHaAeYEVVmdRwBVcpGrjKS4VvnP2z74docte35ZJp4N7/rbWTeAe8rj9iM2fWRKStzor9VUxLJCRKh5oYOCdtDdZAmw5hNJpQRDyTIukW7Qe9/vF/tlyWDfEEIUt3eLfM0YfWB7rCcgpUKwqNUKAEriqCa02hkaiXTdiPfyHk+w95m+rX5DdAx6Bjf5mglSRCbMazfe/BZ33mY0CS0JJjREhg4CoFlYRTBZeV3E4lzHzlja9Nm4nblW5+POYGFzn3YpwNN+ahlSSE+CGIH9EyLCwqGbhNF97UUyhhe0izBz7rLJhEX/k8jneBqf+0YTyL5rrF8/COzHKfX/cSohJmT0u10GUI6yPwmfO2mbOm2Qvpm9X6hnDrwScXHMzYycNuSqOuSO1X0GsiQaZVuQ2Ed5EvSfaQPz2Fuu7D8lgrcjCtwjqXZ4/ZCFGbWbWod77WW17U6I7m68OxqI7BAtX20QLecJ0q0CIMeZyA+k51Z9KZsUEV3ofvX10+bp+Rhp0BX7Cj7IWLpngZupvjFP737/fE+9ONk3L/7xrr/hh0Gmr3LkG4iuhgP5EjBr5vaqPQ8e0HC+2u8QTzo8A1QYA9emhnVyumSgxbCU37uroWTLu2FpApge8u8Wylw79mUfu/WUu5z40NmCR1/zu+m6iF8Cos9af82JOrFgZCzJllQaK/NFly5SumFaKysGsWFpv9/zl7SF1KtppUeVELb0OYsQiuerSszZVlhRxk8DK2jdGD/6ilQTSMWgwe5qsc8KUeFU/hbNG31MzYtvahtjf1jEXX0eDsoV+dlc0NsLpL5V/Gj874HlobkMHDpo5j2YHnnHM57p9qm8dLN7Jty/XxLHwqjCmK7hWQKyRtxFIy8O75fR34GkWjM/wfsRuLbF4wqhORIjTIQ2SKPh8a22A0/3bt37g6IWuqlnPP++NM4efv+hr7Ekp4vy9KNGpebZ8vThW3L4k952o8ZIL5Ulha3JTCH2+KB+GPFxefvbGh1enKXD3UoIXMVQ0N/MWK9xb+D4tji3pThxsZm3zQF71LriU6zHsUmxqbe81wftsbr0lVIAV/QyCkyrTrIYChkmqk/8DxOqZDA2QAgKma0xLnfXbzHnwrJi8UQicmh2HMdlSwOsHFV9NqMhLDrGUyk9Tqr8giDAu6tSbsbhpjzNPRuZnG7ugF0g6tVpXKCGpJV6EAhwpxIG6VawZ/l2wiKELMU61ekxYdD+e3ZA7WiiyN8mFNc10lmptnG4RZR93/6Rzle8Dt/EiMdUHqS/rmjtILIDio0NyZe+bhroMk+8bxV4bFCVRz6hqVxeJAP73MI17GjGE0Kcz0qZSI1kvIMzhphFK50ygi8lHj0Fl+ajR1VYDGNbiMcby3a0GuBz6dShMCeVlZZTdsZQ1QIN+qWGP22AvtZIqCuReKHQEdcscCogegiQJDAokJ3QmYdEDgkBGiJjBOMSGEoOBFnHD+KKMRWBQAKbkpRQKMWGCq8qGIS5coTBodwbtSpE3gDCVgFgrxoBwjOWQSg5CGlVWxsbLGbp5KITBmPVKpAXUSAwNwBIK65LzCVZcRhyIqmgtuTWco8U0GMiwCD1u6jNDM1OFzxwZaOqZWOqjQvbBdmEwhoTenA7SGbK3E+r8xHwo0IYssj8rKKmrYGNmZaoT2EmoXxC1n6wv9kOKouZWHU+MpJIVx3pI0x6izRlU2gYlBSUHrLC3Ks84c/aCqkoIk8GMdOgA=) format("woff2")}
+h1{font-family:"innercircle mark","Helvetica Neue",Helvetica,Arial,sans-serif;position:relative;margin:0;font-size:10.4cqw;line-height:1;font-weight:700;letter-spacing:-.045em}
+.line{margin:clamp(12px,3vh,28px) 0 0;color:#8c8c8c;font-size:15px}
+.mail{display:inline-flex;align-items:center;min-height:44px;color:#a6a6a6;font:300 11px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+footer{display:grid;justify-items:center;gap:6px}
+.ig{display:grid;place-items:center;width:44px;height:44px;color:#a6a6a6;transition:color .4s}
+.ig svg{width:18px;height:18px;fill:currentColor}
+@media (hover:hover){.mail,.ig{transition:color .4s}.mail:hover,.ig:hover{color:#fff}}
+</style>
+</head>
+<body>
+<div class="page">
+<main>
+<div class="mark">
+<canvas id="ring" aria-hidden="true"></canvas>
+<h1>innercircle</h1>
+</div>
+<p class="line">beyond time and space</p>
+</main>
+<footer>
+<a class="mail" href="mailto:info@innercirclecairo.com">info@innercirclecairo.com</a>
+<a class="ig" href="https://www.instagram.com/innercircle.worldwide/" target="_blank" rel="noopener" aria-label="innercircle on Instagram"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+</footer>
+</div>
+<script>
+{
+const cv = document.getElementById('ring'), c = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const TAU = Math.PI * 2, STEPS = 260;
+// Each strand: size, line width, brightness, how far its light trails the main one
+const strands = [[1, .8, .72, 0], [.97, .5, .22, .5]];
+let W = 0, H = 0, raf = 0;
+function draw(ms) {
+const t = ms / 1000;
+c.clearRect(0, 0, W, H);
+const A = W * .455, tilt = -.19 + Math.sin(t * .2) * .03, open = .36 + Math.sin(t * .13) * .012;
+const ct = Math.cos(tilt), st = Math.sin(tilt);
+for (const [size, width, bright, lag] of strands) {
+const at = a => {
+const x = Math.cos(a) * A * size, y = Math.sin(a) * A * size * open;
+return [W / 2 + x * ct - y * st, H / 2 + x * st + y * ct];
+};
+const head = t * .55 - lag;
+let p = at(0);
+for (let i = 1; i <= STEPS; i++) {
+const a = i / STEPS * TAU, q = at(a);
+const behind = (((head - a) % TAU) + TAU) % TAU / TAU;
+const glow = Math.exp(-behind * 4) * Math.min(1, behind * 14);
+const near = .5 + .5 * Math.sin(a);
+c.globalAlpha = Math.min(1, bright * (.1 + .08 * near + glow * (.62 + .38 * near)));
+c.lineWidth = width * (.75 + .5 * near);
+c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke();
+p = q;
+}
+}
+}
+function loop(ms) { draw(ms); raf = requestAnimationFrame(loop); }
+function start() {
+cancelAnimationFrame(raf);
+if (still.matches) draw(7000); else raf = requestAnimationFrame(loop);
+}
+function fit() {
+const d = Math.min(devicePixelRatio || 1, 3);
+W = cv.clientWidth; H = cv.clientHeight;
+cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+c.setTransform(d, 0, 0, d, 0, 0);
+c.strokeStyle = '#fff'; c.lineCap = 'butt';
+start();
+}
+const ringSize = new ResizeObserver(fit);
+ringSize.observe(cv);
+still.addEventListener('change', start);
+}
+</script>
+</body>
+</html>
